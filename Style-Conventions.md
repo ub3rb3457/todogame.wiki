@@ -9,8 +9,7 @@ client
  |_public
  |_src
    |_hooks
-   |_Pages
-     |_Components
+   |_Components
 node_modules
 server.js
 ```
