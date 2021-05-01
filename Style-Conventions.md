@@ -33,8 +33,34 @@ Create-React-App is a great way for beginners and more experienced programmers t
 ```javascript
 import UiFragment from '../../Components/UiFragment'
 ```
-While there is technically nothing wrong with doing it this way it does look a bit clunky.  A Path alias would make it much cleaner, i.e: 
+While there is technically nothing wrong with doing it this way it does look a bit clunky, especially if you have to use this particular path frequently across your application - a path alias would make it much cleaner, i.e: 
 ```javascript
 import UiFragment from '@Components/UiFragment'
 ```
-Now `@Components` points to `../../Components` and the new path alias can be used anywhere in the app, it's no longer a relative path. 
+Now `@Components` points to `../../Components` and the new path alias can be used anywhere in the app as it's no longer a relative path. 
+This functionality is only accessible by making changes to your WebPack configuration.  This can be done a few different ways, but we are going to avoid the method that uses the "eject" script.  Letting loose the snarling beasts that C-R-A has been protecting you from cannot be undone.  The other option involves installing a couple packages:
+`npm install react-app-rewired --D && npm install customize-cra --s`
+In the "**scripts**" section of your project's `package.json`, replace the references to react-scripts with react-app-wired:
+```json
+"scripts": {
+    "start": "react-app-rewired start",
+    "build": "react-app-rewired build",
+    "test": "react-app-rewired test",
+    "eject": "react-app-rewired eject"
+}
+```
+Finally, create a file at the root of your project name it `config-overrides.js` and add the following code:
+```javascript
+const {override, addWebpackAlias} = require('customize-cra')
+const path = require('path')
+const resolvePath = (location) => { return path.resolve(__dirname,`./src/${location}`) }
+module.exports = override(
+    addWebpackAlias({
+        ['@Components'] : resolvePath('Components'),
+        ['@hooks']      : resolvePath('hooks'),
+        ['@Utils']      : resolvePath('Utilities'),
+        ['@Stores']     : resolvePath('Stores'),
+        ['@Reducers']   : resolvePath('Reducers')
+    })
+)
+```
