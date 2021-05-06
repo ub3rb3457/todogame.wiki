@@ -1,3 +1,6 @@
-OAuth -via- Auth0
-==============
-
+**TODO**
+======
+- [x] implement authentication system
+- [ ] registration form
+- [ ] design profile card
+- [ ] keep track of experience points
